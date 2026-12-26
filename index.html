@@ -1,0 +1,37 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="12 mekanizmayı iki açıdan izleyin, yavaşlatın ve kare kare inceleyin. SolidWorks modelleri ve Blender sahneleriyle etkileşimli hareket atlası.">
+<title>Hareket Atlası • 12 mekanizma</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8eeee;color:#142b3b;font:16px 'Segoe UI',sans-serif}main{max-width:1520px;margin:auto;padding:3vw}header,.toolbar,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{margin-bottom:24px}h1{font-size:26px;margin:0;letter-spacing:-.7px;border-left:7px solid #ff702b;padding-left:14px}a{color:#00696e;font-weight:600;text-decoration:none}a:hover{text-decoration:underline}header a{margin-left:auto}.layout{display:grid;grid-template-columns:290px 1fr;gap:22px}nav,article{background:white;border-radius:14px;overflow:hidden}nav{padding:10px}button,select{border:0;border-radius:6px;padding:10px 13px;color:inherit;font:600 15px 'Segoe UI';background:#e8eeee;cursor:pointer}button:hover,select:hover{background:#c8e5e3}nav button{text-align:left;display:block;width:100%;background:white;padding:11px 9px}nav b{display:inline-block;width:32px;color:#007f83;font:600 15px Consolas}nav button.on,#toggle{color:white;background:#123447}nav button.on b{color:#79e5dc}video{width:100%;display:block;cursor:pointer;aspect-ratio:16/9;background:#f2f5f5}.toolbar,footer{padding:16px 22px}input{flex:1;min-width:80px;accent-color:#007f83}output{font:16px Consolas}footer{border-top:1px solid #d9e2e4;gap:22px}footer span{margin-right:auto}p{line-height:1.6;color:#425b6c;max-width:1100px;font-size:15px}article{align-self:start}@media(max-width:1000px){.layout{display:flex;flex-direction:column-reverse}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}article{width:100%}.toolbar{gap:5px;padding:10px}input{order:10;flex-basis:100%}header a{margin:0}}
+.mobile{display:none}article{min-width:0}#toggle{min-width:108px}nav button:focus-visible,button:focus-visible{outline:3px solid #ff702b}header a{font-size:16px}
+@media(max-width:1000px){.mobile{display:block;background:white;width:100%;margin:0 0 14px;padding:12px}nav{display:none}footer{gap:14px;padding:14px}footer span{width:100%}header{margin-bottom:14px}header a{margin-left:auto}.toolbar button,.toolbar select{padding:9px}#toggle{min-width:0}output{font-size:14px}}
+</style><main><header><h1>Hareket Atlası</h1>12 mekanizma<a href="Hareket_Atlasi.mp4">Tümünü izle ↗</a></header>
+<select class="mobile" aria-label="Mekanizma seç"></select><div class="layout"><nav></nav><article><video muted autoplay playsinline aria-label="Mekanizma animasyonu"></video>
+<div class="toolbar"><button id="toggle">Duraklat</button><button id="prev" aria-label="Önceki kare">−1</button><button id="next" aria-label="Sonraki kare">+1</button><input type="range" min="0" max="143" value="0" aria-label="Kare"><output></output><select aria-label="Oynatma hızı"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select></div>
+<footer><span></span><a id="sw" download>SolidWorks ↓</a><a id="bl" download>Blender ↓</a><a id="mp" download>MP4 ↓</a></footer></article></div>
+<p>Boşluk tuşuyla hareketi durdurabilir, sağ ve sol oklarla birer kare ilerleyip geri gidebilirsin. Sarı çizgiler seçili noktaların tabla üzerindeki izdüşümünü gösterir. Grafik her mekanizmanın kendi hareket aralığına göre ölçeklenir.</p>
+<p>SolidWorks 2026 dosyalarında gövdeler başlangıç konumunda bulunur. Blender sahnelerinde hareket, 24 kare/sn hızında düzenlenebilir anahtar karelere kaydedildi. İlk çevrim eğik açıdan, ikinci çevrim tam üstten gösterilir. Video 6 saniye sonunda durur. Bunlar kinematik gösterim modelleridir. Yükler, toleranslar ve imalat uygunluğu değerlendirilmedi.</p></main>
+<script>
+const list=[{"id": "01_Krank_Biyel", "title": "Krank ve biyel", "count": 13}, {"id": "02_Dort_Kol", "title": "Dört kol mekanizması", "count": 14}, {"id": "03_Iskoc_Boyundurugu", "title": "İskoç boyunduruğu", "count": 14}, {"id": "04_Elips_Cetveli", "title": "Elips cetveli", "count": 16}, {"id": "05_Hizli_Donus", "title": "Hızlı dönüş mekanizması", "count": 19}, {"id": "06_Bes_Kol", "title": "Beş kollu çizici", "count": 17}, {"id": "07_Pantograf", "title": "Pantograf", "count": 18}, {"id": "08_Makasli_Lift", "title": "Üç katlı makaslı lift", "count": 34}, {"id": "09_Peaucellier", "title": "Peaucellier düzeneği", "count": 22}, {"id": "10_Radyal_Motor", "title": "Beş pistonlu radyal düzen", "count": 37}, {"id": "11_Jansen", "title": "Jansen bacağı", "count": 29}, {"id": "12_Cift_Jansen", "title": "Çift Jansen düzeneği", "count": 57}],q=s=>document.querySelector(s),v=q('video'),r=q('input'),speed=q('.toolbar select'),toggle=q('#toggle');
+function choose(i){
+ const x=list[i];
+ q('.mobile').selectedIndex=i;
+ document.title=x.title+' • Hareket Atlası';
+ if(location.hash!=='#'+x.id.slice(0,2))history.replaceState(null,'','#'+x.id.slice(0,2));
+ document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',i===j));
+ q('footer span').textContent=x.count+' katı gövde  ·  144 kare';
+ q('#sw').href='SolidWorks/'+x.id+'.SLDPRT';q('#bl').href='Blender/'+x.id+'.blend';q('#mp').href='Video/'+x.id+'.mp4';
+ v.src=q('#mp').href;v.defaultPlaybackRate=+speed.value;v.playbackRate=+speed.value;v.play().catch(()=>{if(v.paused)toggle.textContent='Oynat'});
+}
+list.forEach((x,i)=>{let b=document.createElement('button');b.innerHTML='<b>'+x.id.slice(0,2)+'</b>'+x.title;b.onclick=()=>choose(i);q('nav').append(b)});
+function seek(i){v.pause();v.currentTime=(Math.min(143,Math.max(0,i))+.05)/24}
+function step(d){seek(Number(r.value)+d)}
+function update(){let f=Math.min(143,Math.floor(v.currentTime*24));r.value=f;q('output').textContent=String(f+1).padStart(2,'0')+' / 144';requestAnimationFrame(update)}
+toggle.onclick=v.onclick=()=>v.paused?v.play():v.pause();v.onplay=()=>toggle.textContent='Duraklat';v.onpause=()=>toggle.textContent='Oynat';v.onended=()=>toggle.textContent='Tekrar oynat';
+q('#prev').onclick=()=>step(-1);q('#next').onclick=()=>step(1);speed.onchange=()=>v.playbackRate=+speed.value;r.oninput=()=>seek(+r.value);
+document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(['ArrowLeft','ArrowRight',' '].includes(e.key)){e.preventDefault();if(e.key===' ')toggle.click();else step(e.key==='ArrowLeft'?-1:1)}};
+list.forEach((x,i)=>q('.mobile').add(new Option(x.id.slice(0,2)+'  ·  '+x.title,i)));
+q('.mobile').onchange=e=>choose(Number(e.target.value));
+function openLink(){choose(Math.max(0,list.findIndex(x=>location.hash==='#'+x.id.slice(0,2))))}
+window.onhashchange=openLink;openLink();update()
+</script></html>
