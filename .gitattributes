@@ -1,0 +1,6 @@
+*.SLDPRT binary
+*.blend binary
+*.mp4 binary
+*.gif binary
+*.html text eol=lf
+*.md text eol=lf
